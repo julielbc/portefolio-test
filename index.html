@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Votre Prénom Nom</title>
+  <meta name="description" content="Portfolio de Votre Prénom Nom — développeur·se / designer / créateur·rice" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7; /* mint */
+      --accent-2:#60a5fa; /* blue */
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --maxw:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #071024 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--maxw)}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;font-weight:800;color:#06202a;font-size:18px;box-shadow:0 6px 18px rgba(6,32,42,0.4)
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent-2)}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+          border-radius:var(--radius);padding:28px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .intro h1{margin:0;font-size:32px;line-height:1.02}
+    .intro p{color:var(--muted);margin-top:10px}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06202a;padding:10px 14px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .profile{
+      display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px;gap:12px
+    }
+    .avatar{width:120px;height:120px;border-radius:28px;background:linear-gradient(135deg,#0ea5a4,#60a5fa);display:grid;place-items:center;font-size:36px;font-weight:800;color:#021019}
+    .meta{color:var(--muted);font-size:14px}
+
+    /* projects */
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 0}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+    .thumb{height:140px;border-radius:10px;background:linear-gradient(135deg, rgba(96,165,250,0.16), rgba(110,231,183,0.08));display:flex;align-items:center;justify-content:center;font-weight:700}
+    .project h3{margin:12px 0 6px 0;font-size:16px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* about & skills */
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    .skill{margin-bottom:12px}
+    .bar{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:60%}
+
+    /* contact */
+    form{display:flex;flex-direction:column;gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:10px;color:inherit}
+    textarea{min-height:120px}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .about-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .projects{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      nav a{margin-left:10px}
+    }
+
+    /* micro animations */
+    .logo{transition:transform .28s ease}
+    .logo:hover{transform:translateY(-4px) scale(1.02)}
+    .project{transition:transform .18s ease, box-shadow .18s ease}
+    .project:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">VN</div>
+        <div>
+          <div style="font-weight:700">Votre Prénom Nom</div>
+          <div style="font-size:13px;color:var(--muted)">Développeur·se · Designer · Creator</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">A propos</a>
+        <a href="#projects">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card intro">
+        <h1>Bonjour — je suis <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800">Votre Prénom</span></h1>
+        <p>Je conçois et développe des interfaces et expériences numériques simples, rapides et modernes. J'aime transformer des idées en produits élégants et utilisables.</p>
+        <div class="cta">
+          <button class="btn">Voir mes projets</button>
+          <button class="btn secondary">Télécharger CV</button>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="card" style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;min-width:180px">
+            <div style="font-weight:800;font-size:18px">8+</div>
+            <div style="color:var(--muted);font-size:13px">années d'expérience</div>
+          </div>
+          <div class="card" style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;min-width:180px">
+            <div style="font-weight:800;font-size:18px">50+</div>
+            <div style="color:var(--muted);font-size:13px">projets livrés</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card profile">
+        <div class="avatar">VN</div>
+        <div style="font-weight:700">Votre Prénom Nom</div>
+        <div class="meta">Basé·e à Paris — Freelance / Product</div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <a href="#contact" class="btn" style="padding:8px 10px">Contact</a>
+          <a href="#projects" class="btn secondary" style="padding:8px 10px">Projets</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects">
+      <div class="section-title">
+        <h2 style="margin:0">Projets récents</h2>
+        <div style="color:var(--muted);font-size:14px">Sélection de travaux — UI, Web, Mobile</div>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <div class="thumb">App Web</div>
+          <h3>Dashboard Analytics</h3>
+          <p>Tableaux de bord temps réel pour visualiser KPIs et données d'usage.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">D3</span><span class="tag">Design System</span></div>
+        </article>
+
+        <article class="project">
+          <div class="thumb">Site</div>
+          <h3>Site marketing</h3>
+          <p>Site vitrine optimisé SEO avec animations micro-interactions.</p>
+          <div class="tags"><span class="tag">Next.js</span><span class="tag">Performance</span></div>
+        </article>
+
+        <article class="project">
+          <div class="thumb">Mobile</div>
+          <h3>Application mobile</h3>
+          <p>App native axée sur la simplicité d'usage et l'accessibilité.</p>
+          <div class="tags"><span class="tag">React Native</span><span class="tag">Accessibility</span></div>
+        </article>
+
+        <article class="project">
+          <div class="thumb">API</div>
+          <h3>Platform API</h3>
+          <p>API REST sécurisée pour synchronisation multi-appareils.</p>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Postgres</span></div>
+        </article>
+
+        <article class="project">
+          <div class="thumb">Design</div>
+          <h3>Design System</h3>
+          <p>Composants réutilisables, tokens et guidelines pour équipe produit.</p>
+          <div class="tags"><span class="tag">Figma</span><span class="tag">Tokens</span></div>
+        </article>
+
+        <article class="project">
+          <div class="thumb">E-commerce</div>
+          <h3>Shop en ligne</h3>
+          <p>Expérience d'achat rapide avec tunnel optimisé et paiement sécurisé.</p>
+          <div class="tags"><span class="tag">eCommerce</span><span class="tag">Stripe</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:26px">
+      <div class="section-title"><h2 style="margin:0">À propos</h2><div style="color:var(--muted);font-size:14px">Mon parcours et mes compétences</div></div>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Qui je suis</h3>
+          <p style="color:var(--muted)">Designer et développeur·se passionné·e par les interfaces claires et performantes. J'aime résoudre des problèmes complexes avec des solutions élégantes, testées et mesurables.</p>
+
+          <h4 style="margin-top:14px">Compétences</h4>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>Front-end</span><span style="color:var(--muted)">90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>Product design</span><span style="color:var(--muted)">80%</span></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>Back-end</span><span style="color:var(--muted)">60%</span></div><div class="bar"><i style="width:60%"></i></div></div>
+
+        </div>
+
+        <aside class="card">
+          <h4>Contact rapide</h4>
+          <p style="color:var(--muted);margin-bottom:10px">Envoyez-moi un message pour discuter d'un projet, d'une collaboration ou d'une mission.</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:13px"><strong>Email:</strong> <span style="color:var(--muted)">votre.email@example.com</span></div>
+            <div style="font-size:13px"><strong>Téléphone:</strong> <span style="color:var(--muted)">+33 6 12 34 56 78</span></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a href="#" class="btn" style="padding:8px 10px">LinkedIn</a>
+            <a href="#" class="btn secondary" style="padding:8px 10px">Github</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px">
+      <div class="section-title"><h2 style="margin:0">Contact</h2><div style="color:var(--muted);font-size:14px">Parlez-moi de votre projet</div></div>
+      <div class="card">
+        <form action="mailto:votre.email@example.com" method="post" enctype="text/plain">
+          <input type="text" name="name" placeholder="Votre nom" required>
+          <input type="email" name="email" placeholder="Votre adresse email" required>
+          <input type="text" name="subject" placeholder="Sujet">
+          <textarea name="message" placeholder="Votre message..." required></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" type="submit">Envoyer</button>
+            <button class="btn secondary" type="reset">Effacer</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Votre Prénom Nom — Tous droits réservés</div>
+    </footer>
+  </div>
+
+  <script>
+    // petite touche JS pour l'année courante et ancre smooth
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.documentElement.style.scrollBehavior = 'smooth';
+  </script>
+</body>
+</html>
